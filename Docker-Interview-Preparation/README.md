@@ -1,7 +1,5 @@
 # Docker Interview Questions and Answers
 
-This document contains commonly asked Docker interview questions and answers for DevOps Engineers, with simple explanations and practical commands.
-
 ## 1. What is Docker and why is it used in DevOps?
 
 Docker is an **open-source containerization platform** used for building, running, and shipping applications.
