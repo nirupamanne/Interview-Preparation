@@ -22,21 +22,18 @@ Docker helps achieve these goals by providing lightweight and portable applicati
 ## 2. How does Docker differ from traditional Virtual Machines?
 
 ### Docker Container
-
-- Uses containerization.
-- Shares the host OS kernel.
-- Runs through Docker Engine.
-- Lightweight.
-- Starts quickly.
-- Uses fewer resources compared to a full virtual machine.
+•	Uses containerization
+•	Shares the host OS kernel
+•	Runs via Docker Engine
+•	Lightweight
+•	Fast startup
 
 ### Virtual Machine (VM)
-
-- Uses hardware virtualization.
-- Each VM runs its own guest operating system.
-- Runs through a hypervisor such as VMware or VirtualBox.
-- Requires more resources.
-- Takes longer to start compared to containers.
+•	Uses virtualization 
+•	Each VM has its own OS
+•	Runs via Hypervisor (VMware, VirtualBox, etc.)
+•	Heavy 
+•	Slower
 
 ### Difference between Docker and VM
 
@@ -52,27 +49,11 @@ Docker helps achieve these goals by providing lightweight and portable applicati
 
 ## 3. Explain the main components of Docker architecture.
 
-Docker follows a **client-server architecture**.
-
-The main components are:
-
-### 1. Docker Client
-- The Docker client is used to execute Docker commands.
-- Example: `docker build`, `docker pull`, `docker run`.
-- It communicates with the Docker daemon through the Docker API.
-
-### 2. Docker Daemon
-- Docker daemon is a background service.
-- It listens for Docker API requests.
-- It manages images, containers, networks, and volumes.
-- It performs operations such as building images and creating containers.
-
-### 3. Docker Registry
-- A Docker registry stores and distributes Docker images.
-- Docker Hub is a commonly used public registry.
-- We can also use private registries such as Amazon ECR.
-
-### Docker Architecture Flow
+Docker is a **client-server architecture**.
+The docker client is a service which runs the command, the command is translated using REST API and sent to Docker Daemon Server. 
+Docker Daemon accept the request and interacts with the operating systems in order to build docker images and docker containers.
+A docker images is used to create a containers.
+Docker Registry is used to store and distribute Docker images.
 
 ```text
         Docker Client
@@ -95,7 +76,7 @@ The main components are:
 
 ### Docker Image
 
-A Docker image is a read-only template used to create containers.
+A Docker image is a read-only template that contains application code and dependencies, libraries.
 
 It contains:
 - Application code
@@ -106,7 +87,7 @@ It contains:
 
 ### Docker Container
 
-A Docker container is a running or stopped instance of a Docker image.
+Docker container is a lightweight, standalone executable packages that includes application code, runtime, libraires and configuration.
 
 It provides an isolated environment to run an application.
 
@@ -116,14 +97,13 @@ It provides an isolated environment to run an application.
 | Used to create containers | Runs the application |
 | Stored as image layers | Has a writable container layer |
 | Can create multiple containers | Created from an image |
-
 ---
 
 ## 5. What is a Dockerfile and why is it important?
 
 A Dockerfile is a text file that contains instructions to build a Docker image.
 
-It defines:
+It defines the
 - Base image
 - Working directory
 - Application dependencies
@@ -178,11 +158,10 @@ This improves image size, deployment speed, and security.
 ### COPY vs ADD
 
 **COPY**
-- copy the files and directories from your local systems into the container image
-- Used for normal file copying.
+- To copy the files and directories from your local systems into the container image
 
 **ADD**
-- Copies files and directories.
+- Can extract tar files and download URL’s.
 - Can automatically extract local tar archives.
 - Can fetch files from remote URLs, although `curl` or `wget` in a `RUN` instruction is often preferred.
 
@@ -190,13 +169,11 @@ This improves image size, deployment speed, and security.
 
 **CMD**
 - Provides the default command or arguments.
-- Can be overridden when running a container.
+- It Can be overridden when running a container.
 
 **ENTRYPOINT**
-- Defines the main executable of the container.
-- Command-line arguments can be passed to it.
+- It always executes the main process
 - Can not be overridden easily,using `--entrypoint`.
-
 ---
 
 ## 9. How do you build and run a Docker container from an image?
@@ -235,7 +212,6 @@ docker ps
 ```bash
 docker ps -a
 ```
-
 ---
 
 ## 11. How do you remove containers and images?
@@ -272,7 +248,6 @@ If a container is running, we can stop it first:
 docker stop <container_id>
 docker rm <container_id>
 ```
-
 ---
 
 ## 12. How do you check the logs of a running container?
@@ -333,11 +308,12 @@ Docker networking allows containers to communicate with each other, the host mac
 
 **1. Bridge**
 - Default network driver for standalone containers.
+- default network type in docker. when we install docker creates virtual network interface by default. containers get IP from this. this is default. containers can communicate only through IP address but no through names. each time container restart we get diff IP. So docker recommends to create user defined bridge network where container_name is used as DNS. 
 - Allows containers on the same bridge network to communicate.
 
 **2. Host**
 - Shares the host machine's network namespace.
-- Does not provide normal network isolation between the container and host.
+- docker uses host network directly. there is no seperate network for docker. containers directly uses host ports and network
 
 **3. None**
 - Disables normal container networking.
@@ -345,11 +321,6 @@ Docker networking allows containers to communicate with each other, the host mac
 **4. Overlay**
 - Allows communication between containers running on different Docker hosts.
 - Commonly used with Docker Swarm.
-
-**5. Macvlan**
-- Assigns a MAC address to a container.
-- Makes the container appear as a physical device on the network.
-
 ---
 
 ## 15. What are Docker volumes, and how do they differ from bind mounts?
@@ -422,7 +393,9 @@ docker run -d -P nginx
 
 ## 17. What is Docker Compose and why is it useful?
 
-Docker Compose is a tool used to define and manage multi-container Docker applications using a YAML configuration file.
+Docker Compose is a tool used to define and manage multi-container Docker applications using a YAML configuration file. (or)
+It is useful to define several containers inside YAML file. instead of multiple commands for building, running, creation of networks, volumes, etc..
+declaravtive way of defining the container as services, we can mention dependency also here.. we can build all images at a time, run the containers and stop the containers, restart containers, etc.
 
 The configuration file is generally named:
 
@@ -619,7 +592,7 @@ Secrets should be provided securely at runtime with appropriate access controls.
 
 A multi-stage build allows us to use multiple `FROM` instructions in a Dockerfile.
 use multi stage builds
-		multi stage builds contains multiple FROM insstructions in a single Dockerfile. Each FROM insstruction is considered as one stage. usually first stage will have heavy tools for development, cache, compilers, dev only dependencies, etc. we need only output to run the application. we dont need others. we can copy the required output to next stage. so that we can reduce size and improve security
+multi stage builds contains multiple FROM insstructions in a single Dockerfile. Each FROM insstruction is considered as one stage. usually first stage will have heavy tools for development, cache, compilers, dev only dependencies, etc. we need only output to run the application. we dont need others. we can copy the required output to next stage. so that we can reduce size and improve security
 
 It separates the build environment from the final runtime environment.
 
