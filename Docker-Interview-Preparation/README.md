@@ -50,10 +50,10 @@ Docker helps achieve these goals by providing lightweight and portable applicati
 ## 3. Explain the main components of Docker architecture.
 
 Docker is a **client-server architecture**.
-The docker client is a service which runs the command, the command is translated using REST API and sent to Docker Daemon Server. 
-Docker Daemon accept the request and interacts with the operating systems in order to build docker images and docker containers.
-A docker images is used to create a containers.
-Docker Registry is used to store and distribute Docker images.
+The docker client is a service which runs the command, the command is translated using **REST API** and sent to Docker **Daemon Server**. 
+Docker Daemon accept the request and interacts with the **operating systems** in order to build **docker images** and **docker containers.**
+A **docker images** is used to create a **containers**.
+**Docker Registry** is used to store and **distribute Docker images**.
 
 ```text
         Docker Client
